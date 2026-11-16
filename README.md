@@ -30,6 +30,7 @@ https://addons.mozilla.org/firefox/addon/scdl
 - ✅ Download tagged mp3: artwork, title, artist, composer, genre, year, description, SoundCloud link
 - ✅ A button on every track: track page, playlists, likes, search results
 - ✅ Works without a SoundCloud account
+- ✅ Click several tracks: up to two tracks download at once, the rest wait in a queue
 - ✅ Works on private tracks opened through their secret link
 - ✅ Works in every SoundCloud language
 - ✅ Custom file name format (see Preferences tab in `about:addons`)
@@ -54,9 +55,11 @@ https://addons.mozilla.org/firefox/addon/scdl
 
 ## How it works
 
-The audio file is built in your browser, straight from SoundCloud. Nothing goes through any other server. No background process, ~140 KB.
+The audio file is built in your browser, straight from SoundCloud. Nothing goes through any other server.
 
-The add-on only asks for access to `soundcloud.com` and `sndcdn.com` (SoundCloud's CDN), and for storage to keep your settings.
+The add-on asks for access to `soundcloud.com` and `sndcdn.com` (SoundCloud's CDN), storage to keep your settings, and the downloads permission to save finished files through Firefox's download manager.
+
+No persistent background process, ~140 KB.
 
 ## mp3 or m4a
 
@@ -74,7 +77,7 @@ Conversion to mp3, measured in Firefox on a MacBook Pro M5 Pro:
 
 ## Known limits
 
-- One track at a time: no bulk download of a playlist or album.
+- Up to two tracks are converted at once: more clicked tracks wait in a queue, to keep the tab's memory use bounded.
 - Since May 2026, SoundCloud locks some tracks behind DRM: no extension can download those, and the add-on says so instead of saving a broken file.
 - Since October 2026, SoundCloud no longer serves mp3 for most tracks and streams AAC at 160 kbps instead. By default, the add-on encodes it to mp3 at 320 kbps to lose as little as possible in the second encoding. Tracks SoundCloud still serves as mp3 are saved as they are.
 
